@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>✦ TaskFlow</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#tasks">My Tasks</a>
+                <a href="#create">Create Task</a>
+            </nav>
+
+            <p class="sidebar-footer">Stay focused. Stay productive.</p>
+        </aside>
+
+        <main class="main">
+
+            <header class="header">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Organize your work and achieve your goals.</p>
+                </div>
+                <div class="avatar">S</div>
+            </header>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <span>Total Tasks</span>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>In Progress</span>
+                    <h2 id="progressTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+            </section>
+
+            <section class="panel" id="create">
+
+                <h2 id="formHeading">Create New Task</h2>
+
+                <form id="taskForm">
+
+                    <label for="title">Task Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter task title"
+                        required
+                    >
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe your task"
+                    ></textarea>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+
+                        <div>
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitButton">
+                            + Add Task
+                        </button>
+
+                        <button type="button" id="cancelButton" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="panel" id="tasks">
+
+                <div class="task-header">
+                    <h2>My Tasks</h2>
+
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Search tasks..."
+                    >
+                </div>
+
+                <div class="filters">
+                    <button class="filter active" data-status="All">All</button>
+                    <button class="filter" data-status="Pending">Pending</button>
+                    <button class="filter" data-status="In Progress">In Progress</button>
+                    <button class="filter" data-status="Completed">Completed</button>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

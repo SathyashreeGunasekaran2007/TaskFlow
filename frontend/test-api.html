@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow API Test</title>
+</head>
+<body>
+
+    <h2>Add Task - API Test</h2>
+
+    <input type="text" id="title" placeholder="Task title">
+    <br><br>
+
+    <input type="text" id="description" placeholder="Description">
+    <br><br>
+
+    <input type="date" id="dueDate">
+    <br><br>
+
+    <select id="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <br><br>
+
+    <button onclick="addTask()">Add Task</button>
+
+    <h3>Response:</h3>
+    <pre id="result"></pre>
+
+    <script>
+        async function addTask() {
+
+            const task = {
+                title: document.getElementById("title").value,
+                description: document.getElementById("description").value,
+                dueDate: document.getElementById("dueDate").value || null,
+                status: document.getElementById("status").value
+            };
+
+            try {
+                const response = await fetch("http://localhost:8080/api/tasks", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(task)
+                });
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("result").textContent = error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
